@@ -5,6 +5,7 @@ client/dist/
 .env
 .env.*
 !.env.example
+.vscode/
 .DS_Store
 Thumbs.db
 *.zip
