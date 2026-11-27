@@ -1,0 +1,245 @@
+:root {
+  --text: #53606b;
+  --text-h: #17252d;
+  --bg: #f5f1e8;
+  --surface: #fffdf8;
+  --border: #d9d4c9;
+  --accent: #d85c45;
+  --accent-dark: #a83d31;
+  --accent-bg: #f9e2d9;
+  --social-bg: #e8f0eb;
+  --shadow: 0 18px 45px rgba(38, 47, 47, 0.12);
+
+  --sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --heading: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(216, 92, 69, 0.08), transparent 35%),
+    var(--bg);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--text-h);
+  border-bottom: 4px solid var(--accent);
+}
+
+.site-nav a {
+  padding: 0.55rem 0.8rem;
+  color: #f5f1e8;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.site-nav a:hover {
+  background: var(--accent);
+  color: #fffdf8;
+}
+
+#root {
+  width: min(1126px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+  border-inline: 1px solid rgba(217, 212, 201, 0.8);
+  background: rgba(255, 253, 248, 0.8);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 0;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.nav-user {
+  align-self: center;
+  margin-left: auto;
+  color: #f5f1e8;
+  font-size: 0.85rem;
+}
+
+.nav-button {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.55rem 0.8rem;
+  background: transparent;
+  color: #fffdf8;
+}
+
+.auth-layout {
+  display: flex;
+  justify-content: center;
+}
+
+.data-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 620px;
+  margin: 0 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.data-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.data-form input,
+.data-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.content-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.page-content {
+  width: min(920px, calc(100% - 4rem));
+  margin: 0 auto;
+  padding: 4rem 0 5rem;
+}
+
+.page-content h1 {
+  margin-top: 0;
+}
+
+.profile-photo {
+  width: 220px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 8px solid var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 0.8rem 1.25rem;
+  background: var(--accent);
+  color: #fffdf8;
+  border-radius: 4px;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(168, 61, 49, 0.2);
+}
+
+.primary-button:hover,
+button:hover {
+  background: var(--accent-dark) !important;
+}
+
+@media (max-width: 640px) {
+  .page-content {
+    width: min(100% - 2.5rem, 920px);
+    padding: 3rem 0 4rem;
+  }
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
