@@ -51,9 +51,10 @@ controller.signUp = async (req, res, next) => {
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required' });
     }
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    const normalizedEmail = email.toLowerCase();
+    const existing = await User.findOne({ email: normalizedEmail });
     if (existing) return res.status(409).json({ message: 'A user already exists with that email' });
-    const user = await User.create({ name, email, password, role: 'user' });
+    const user = await User.create({ name, email: normalizedEmail, password, role: 'user' });
     res.status(201).json({ token: createToken(user), user: user.toJSON() });
   } catch (error) {
     next(error);

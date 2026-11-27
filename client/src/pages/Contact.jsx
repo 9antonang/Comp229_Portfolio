@@ -1,17 +1,13 @@
-// Contact.jsx
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 function Contact() {
-  const navigate = useNavigate();
   const [contactFormData, setContactFormData] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     email: "",
-    phone: "",
     message: "",
   });
+  const [status, setStatus] = useState({ type: "", message: "" });
 
   function handleContactFieldChange(event) {
     setContactFormData({
@@ -20,9 +16,22 @@ function Contact() {
     });
   }
 
-  function handleContactSubmit(event) {
+  async function handleContactSubmit(event) {
     event.preventDefault();
-    navigate("/");
+    setStatus({ type: "", message: "Sending..." });
+    try {
+      const response = await fetch("/api/contacts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactFormData),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Unable to send your message.");
+      setContactFormData({ firstname: "", lastname: "", email: "", message: "" });
+      setStatus({ type: "success", message: "Thanks! Your contact details were submitted." });
+    } catch (error) {
+      setStatus({ type: "error", message: error.message });
+    }
   }
 
   const containerStyle = {
@@ -49,47 +58,39 @@ function Contact() {
     <div className="page-content" style={containerStyle}>
       <form onSubmit={handleContactSubmit} style={formStyle}>
         <h1>Contact Me</h1>
-
         <input
-          name="firstName"
+          name="firstname"
           placeholder="First Name"
+          value={contactFormData.firstname}
           onChange={handleContactFieldChange}
           style={inputStyle}
           required
         />
-
         <input
-          name="lastName"
+          name="lastname"
           placeholder="Last Name"
+          value={contactFormData.lastname}
           onChange={handleContactFieldChange}
           style={inputStyle}
           required
         />
-
         <input
           type="email"
           name="email"
           placeholder="Email"
+          value={contactFormData.email}
           onChange={handleContactFieldChange}
           style={inputStyle}
           required
         />
-
-        <input
-          name="phone"
-          placeholder="Phone"
-          onChange={handleContactFieldChange}
-          style={inputStyle}
-        />
-
         <textarea
           name="message"
           placeholder="Message"
-          rows="4"
+          value={contactFormData.message}
           onChange={handleContactFieldChange}
-          style={inputStyle}
+          style={{ ...inputStyle, minHeight: "120px", resize: "vertical" }}
+          required
         />
-
         <button
           type="submit"
           style={{
@@ -102,6 +103,11 @@ function Contact() {
         >
           Send
         </button>
+        {status.message && (
+          <p role="status" style={{ color: status.type === "error" ? "#b42318" : "inherit" }}>
+            {status.message}
+          </p>
+        )}
       </form>
     </div>
   );
