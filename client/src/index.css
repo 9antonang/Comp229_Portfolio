@@ -167,6 +167,24 @@ button {
   background: #fff;
 }
 
+.contact-form {
+  width: 100%;
+  max-width: 520px;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-error {
+  color: #b42318;
+}
+
+.form-success {
+  color: #18794e;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -213,6 +231,10 @@ button {
   object-fit: cover;
   border: 8px solid var(--surface);
   box-shadow: var(--shadow);
+}
+
+.home-page p + p {
+  margin-top: 1rem;
 }
 
 .primary-button {

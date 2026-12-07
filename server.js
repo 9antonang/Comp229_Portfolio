@@ -43,6 +43,14 @@ app.use(notFound);
 app.use(errorHandler);
 
 async function startServer() {
+  if (process.env.NODE_ENV === 'production') {
+    const required = ['MONGODB_URI', 'JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD'];
+    const missing = required.filter((name) => !process.env[name]);
+    if (missing.length) {
+      throw new Error(`Missing production environment variables: ${missing.join(', ')}`);
+    }
+  }
+
   if (!mongoUri) {
     throw new Error('MONGODB_URI is not configured. Add it to a .env file before starting the server.');
   }

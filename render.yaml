@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: anton-ang-portfolio
+    runtime: node
+    plan: free
+    branch: master
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm --prefix client ci && npm --prefix client run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: Portfolio
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

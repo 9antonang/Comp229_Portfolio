@@ -11,6 +11,9 @@ function Home() {
         I am a Software Engineering student at Centennial College, interested in
         web development, Java, and Python.
       </p>
+      <p>
+        This portfolio brings together my projects, education, services, and ways to get in touch.
+      </p>
 
       <img
         src={profile}
