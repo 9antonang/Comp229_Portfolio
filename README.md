@@ -1,4 +1,4 @@
-# Anton Ang Portfolio - Assignment 3
+# Anton Ang Portfolio
 
 A responsive React portfolio backed by an Express REST API, MongoDB, and
 Mongoose. The site presents my background, education, services, projects, and
@@ -172,8 +172,46 @@ should remove the token after receiving this response.
 5. Capture the MongoDB Compass collections, server connection log, CRUD
    responses, and JWT sign-in response for the assignment document.
 
+## Assignment 4: testing and performance
+
+Run the unit tests and Cypress end-to-end tests from the repository root:
+
+```bash
+npm --prefix client run test
+npm --prefix client exec -- cypress install
+npm --prefix client run test:e2e
+```
+
+The Cypress install command is required once on a new machine to download its
+browser binary.
+
+The unit tests cover successful and rejected contact submissions. The Cypress
+suite checks browser validation and contact submission; Cypress records its
+run to `client/cypress/videos/` and saves screenshots to
+`client/cypress/screenshots/`. Assignment screenshots and the Cypress video used
+in the Word evidence document are saved under `assignment4/evidence/`.
+
+The production build uses route-level lazy loading so unvisited pages are not
+part of the initial page download. In the baseline build, The initial
+JavaScript bundle was 275.92 kB (86.15 kB gzip). After route splitting, the
+entry bundle is 263.29 kB (83.78 kB gzip), and each route is emitted as a
+separate chunk. Project images are also loaded lazily.
+
+GitHub Actions runs lint, unit tests, Cypress, and a production build on pushes
+to `main`/`master` and on pull requests. Cypress screenshots and recordings are
+uploaded as workflow artifacts.
+
 ## Deployment
 
-The included `vercel.json` builds the nested Vite client and publishes
-`client/dist`. Keep secrets in the hosting provider's environment variables;
-never commit `.env`.
+The included `render.yaml` deploys the Express API and built React client as
+one Render web service. Create a MongoDB Atlas database, then create a Render
+Blueprint from this repository. Add the Atlas connection URI and unique
+`JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` values when Render prompts for
+the unsynchronized environment variables. Keep these values in Render's
+environment settings and never commit `.env`.
+
+After deployment, check `/api/health`, visit the portfolio URL, and submit a
+test contact message. Render's deployment URL is assigned when the Blueprint
+is created; add that live URL and the GitHub repository link to the assignment
+submission. The existing `vercel.json` configures only the client and does not
+deploy the Express API.

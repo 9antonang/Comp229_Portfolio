@@ -1,6 +1,8 @@
 node_modules/
 client/node_modules/
 client/dist/
+client/cypress/screenshots/
+client/cypress/videos/
 dist/
 .vite/
 .env

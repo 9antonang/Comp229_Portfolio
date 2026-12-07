@@ -1,12 +1,14 @@
 import { useState } from "react";
 
+const emptyContactForm = {
+  firstname: "",
+  lastname: "",
+  email: "",
+  message: "",
+};
+
 function Contact() {
-  const [contactFormData, setContactFormData] = useState({
-    firstname: "",
-    lastname: "",
-    email: "",
-    message: "",
-  });
+  const [contactFormData, setContactFormData] = useState(emptyContactForm);
   const [status, setStatus] = useState({ type: "", message: "" });
 
   function handleContactFieldChange(event) {
@@ -27,84 +29,62 @@ function Contact() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || "Unable to send your message.");
-      setContactFormData({ firstname: "", lastname: "", email: "", message: "" });
+      setContactFormData(emptyContactForm);
       setStatus({ type: "success", message: "Thanks! Your contact details were submitted." });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
     }
   }
 
-  const containerStyle = {
-    padding: "4rem 0 5rem",
-    display: "flex",
-    justifyContent: "center",
-  };
-
-  const formStyle = {
-    width: "100%",
-    maxWidth: "400px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  };
-
-  const inputStyle = {
-    padding: "0.5rem",
-    borderRadius: "5px",
-    border: "1px solid #ccc",
-  };
-
   return (
-    <div className="page-content" style={containerStyle}>
-      <form onSubmit={handleContactSubmit} style={formStyle}>
+    <div className="page-content auth-layout">
+      <form className="data-form contact-form" onSubmit={handleContactSubmit}>
         <h1>Contact Me</h1>
-        <input
-          name="firstname"
-          placeholder="First Name"
-          value={contactFormData.firstname}
-          onChange={handleContactFieldChange}
-          style={inputStyle}
-          required
-        />
-        <input
-          name="lastname"
-          placeholder="Last Name"
-          value={contactFormData.lastname}
-          onChange={handleContactFieldChange}
-          style={inputStyle}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={contactFormData.email}
-          onChange={handleContactFieldChange}
-          style={inputStyle}
-          required
-        />
-        <textarea
-          name="message"
-          placeholder="Message"
-          value={contactFormData.message}
-          onChange={handleContactFieldChange}
-          style={{ ...inputStyle, minHeight: "120px", resize: "vertical" }}
-          required
-        />
-        <button
-          type="submit"
-          style={{
-            padding: "0.75rem",
-            backgroundColor: "var(--accent)",
-            color: "#fffdf8",
-            border: "none",
-            borderRadius: "5px",
-          }}
-        >
+        <label>
+          First name
+          <input
+            name="firstname"
+            autoComplete="given-name"
+            value={contactFormData.firstname}
+            onChange={handleContactFieldChange}
+            required
+          />
+        </label>
+        <label>
+          Last name
+          <input
+            name="lastname"
+            autoComplete="family-name"
+            value={contactFormData.lastname}
+            onChange={handleContactFieldChange}
+            required
+          />
+        </label>
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={contactFormData.email}
+            onChange={handleContactFieldChange}
+            required
+          />
+        </label>
+        <label>
+          Message
+          <textarea
+            name="message"
+            value={contactFormData.message}
+            onChange={handleContactFieldChange}
+            required
+          />
+        </label>
+        <button type="submit" className="primary-button">
           Send
         </button>
         {status.message && (
-          <p role="status" style={{ color: status.type === "error" ? "#b42318" : "inherit" }}>
+          <p role="status" className={status.type === "error" ? "form-error" : "form-success"}>
             {status.message}
           </p>
         )}

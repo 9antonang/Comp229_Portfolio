@@ -64,17 +64,17 @@ function Projects() {
       <div className="card-grid">
         <article className="content-card">
           <h2>BlindDog Python Reflex Agent</h2>
-          <img className="project-image" src={blinddog} alt="BlindDog Python simulation output" />
+          <img className="project-image" src={blinddog} alt="BlindDog Python simulation output" loading="lazy" decoding="async" />
           <p>A Python simulation demonstrating a simple reflex agent. The BlindDog makes decisions based on its environment, performing actions such as moving, barking, eating, and drinking.</p>
         </article>
         <article className="content-card">
           <h2>Java Employee Salary Calculator</h2>
-          <img className="project-image" src={calculator} alt="Java Employee Salary Calculator in Eclipse" />
+          <img className="project-image" src={calculator} alt="Java Employee Salary Calculator in Eclipse" loading="lazy" decoding="async" />
           <p>A Java console application that calculates average salary, bonuses, and employee count using arrays, static methods, and method overloading.</p>
         </article>
         <article className="content-card">
           <h2>React Portfolio Website</h2>
-          <img className="project-image" src={portfolio} alt="Portfolio project graphic" />
+          <img className="project-image" src={portfolio} alt="Portfolio project graphic" loading="lazy" decoding="async" />
           <p>A multi-page portfolio website built with React and Vite. It includes a navigation bar, custom pages, and a contact form.</p>
         </article>
         {items.map((item) => (
